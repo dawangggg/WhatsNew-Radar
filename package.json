@@ -1,0 +1,26 @@
+{
+  "name": "whatsnew-radar",
+  "version": "1.0.0",
+  "description": "从 GitHub 和 Hugging Face 抓取 AI 项目，并用 LLM 生成中文日报",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "ui": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "dotenv": "^17.0.0",
+    "fast-levenshtein": "^3.0.0",
+    "js-yaml": "^4.1.0",
+    "node-html-parser": "^6.1.13"
+  },
+  "devDependencies": {
+    "@types/fast-levenshtein": "^0.0.4",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,83 @@
+# ============ 数据源 ============
+sources:
+  # GitHub Trending 页面解析
+  trending:
+    enabled: true
+    since: daily       # daily | weekly | monthly
+    language: ""       # 可选，如 "python"、"typescript"，留空则全语言
+    limit: 15          # 取前 N 条
+
+  # GitHub Search API（需 GITHUB_TOKEN 提升速率限制，不填也能用）
+  search:
+    enabled: true
+    # 搜索关键词（GitHub Search 语法）
+    keywords:
+      - "topic:llm"
+      - "topic:ai-agent"
+      - "topic:rag"
+      - "topic:claude"
+      - "topic:openai"
+      - "topic:deepseek"
+    perKeyword: 5       # 每个关键词取前 N 条
+    updatedWithinDays: 30  # 只看 N 天内有更新的仓库
+
+  # Hugging Face Models API（模型/数据生态）
+  huggingface:
+    enabled: true
+    keywords:
+      - "llm"
+      - "text-generation"
+      - "agent"
+      - "rag"
+      - "embedding"
+      - "deepseek"
+    perKeyword: 5
+
+  # Gitee 仓库搜索（国内开源生态）
+  gitee:
+    enabled: false
+    keywords:
+      - "人工智能"
+      - "大模型"
+      - "LLM"
+      - "RAG"
+      - "AI Agent"
+      - "DeepSeek"
+    perKeyword: 5
+
+# ============ LLM ============
+llm:
+  # 当前使用的 provider: deepseek | gemini | siliconflow
+  provider: siliconflow
+
+  deepseek:
+    model: deepseek-chat
+    baseUrl: https://api.deepseek.com/v1
+    maxTokensScore: 2048
+    maxTokensReport: 3000
+
+  gemini:
+    model: gemini-2.0-flash
+    maxTokensScore: 2048
+    maxTokensReport: 3000
+
+  siliconflow:
+    model: deepseek-ai/DeepSeek-V4-Flash
+    baseUrl: https://api.siliconflow.cn/v1
+    maxTokensScore: 2048
+    maxTokensReport: 3000
+
+# ============ 去重 ============
+dedup:
+  titleSimilarityThreshold: 0.85  # Levenshtein 归一化相似度 ≥ 此值视为重复
+
+# ============ 规则打分（LLM 失败时的兜底） ============
+ruleScore:
+  weightStars: 0.5       # stars 归一化权重
+  weightFreshness: 0.3   # 新鲜度权重
+  weightTopics: 0.2      # topics 数量权重
+
+# ============ 输出 ============
+output:
+  dir: ./digests
+  filename: daily.md
